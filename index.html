@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamwise Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#planner" aria-label="Roamwise home">
+      <span class="brand-mark">R</span>
+      <span>Roamwise</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#planner">Plan</a>
+      <a href="#cultures">Cultures</a>
+      <a href="#budget">Budget</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="planner">
+      <img src="assets/hero-journey.png" alt="Colorful illustrated skyline and travel route" class="hero-image">
+      <div class="hero-content">
+        <p class="eyebrow">Travel planning with cultural context</p>
+        <h1>Build a trip that knows where you are going.</h1>
+        <p class="hero-copy">Map your days, compare travel styles, explore local customs, and keep the useful details in one calm workspace.</p>
+      </div>
+      <form class="trip-card" aria-label="Trip planner">
+        <label>
+          Destination
+          <input id="destination" type="text" value="Kyoto, Japan">
+        </label>
+        <label>
+          Dates
+          <input id="dates" type="text" value="Oct 12 - Oct 19">
+        </label>
+        <label>
+          Travel style
+          <select id="style">
+            <option>Culture focused</option>
+            <option>Food and markets</option>
+            <option>Nature and temples</option>
+            <option>Slow travel</option>
+          </select>
+        </label>
+        <button type="button" id="generatePlan" class="primary-btn">Create day plan</button>
+      </form>
+    </section>
+
+    <section class="workspace" aria-label="Trip planning workspace">
+      <div class="panel itinerary-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">Your route</p>
+            <h2>7 day itinerary</h2>
+          </div>
+          <div class="view-toggle" aria-label="Itinerary density">
+            <button class="active" type="button">Balanced</button>
+            <button type="button">Packed</button>
+          </div>
+        </div>
+        <div id="itinerary" class="itinerary-list"></div>
+      </div>
+
+      <aside class="panel insight-panel">
+        <p class="kicker">Local lens</p>
+        <h2>Cultural notes</h2>
+        <div class="note-list">
+          <article>
+            <span class="note-icon">ET</span>
+            <div>
+              <h3>Etiquette</h3>
+              <p>Keep voices low on transit, handle temple spaces quietly, and follow photo signs closely.</p>
+            </div>
+          </article>
+          <article>
+            <span class="note-icon">FD</span>
+            <div>
+              <h3>Food rhythm</h3>
+              <p>Book small restaurants early, leave market mornings open, and carry cash for family stalls.</p>
+            </div>
+          </article>
+          <article>
+            <span class="note-icon">NB</span>
+            <div>
+              <h3>Neighborhood flow</h3>
+              <p>Group nearby sights by district so the trip feels lived-in instead of rushed between landmarks.</p>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <section class="culture-section" id="cultures">
+      <div class="section-heading">
+        <p class="kicker">Explore before you arrive</p>
+        <h2>Culture guides for curious travelers</h2>
+      </div>
+      <div class="culture-grid">
+        <article class="culture-card">
+          <img src="assets/culture-kyoto.png" alt="Illustrated Kyoto culture scene">
+          <div>
+            <h3>Kyoto</h3>
+            <p>Tea houses, temple mornings, craft lanes, seasonal gardens.</p>
+            <button type="button" data-city="Kyoto">Add to plan</button>
+          </div>
+        </article>
+        <article class="culture-card">
+          <img src="assets/culture-marrakesh.png" alt="Illustrated Marrakesh market culture scene">
+          <div>
+            <h3>Marrakesh</h3>
+            <p>Souks, courtyards, spices, hammams, music-filled evenings.</p>
+            <button type="button" data-city="Marrakesh">Add to plan</button>
+          </div>
+        </article>
+        <article class="culture-card">
+          <img src="assets/culture-lisbon.png" alt="Illustrated Lisbon coastal culture scene">
+          <div>
+            <h3>Lisbon</h3>
+            <p>Tilework, viewpoints, fado nights, ferries, pastry stops.</p>
+            <button type="button" data-city="Lisbon">Add to plan</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tools-band">
+      <div class="budget panel" id="budget">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">Spend wisely</p>
+            <h2>Daily budget</h2>
+          </div>
+          <output id="budgetTotal">$185/day</output>
+        </div>
+        <label>Stay <input type="range" min="35" max="280" value="95" data-budget="stay"></label>
+        <label>Food <input type="range" min="20" max="160" value="55" data-budget="food"></label>
+        <label>Transit <input type="range" min="5" max="80" value="20" data-budget="transit"></label>
+        <label>Culture <input type="range" min="0" max="140" value="15" data-budget="culture"></label>
+      </div>
+
+      <div class="checklist panel" id="checklist">
+        <p class="kicker">Before departure</p>
+        <h2>Smart checklist</h2>
+        <label><input type="checkbox" checked> Passport and visa rules confirmed</label>
+        <label><input type="checkbox"> First neighborhood pinned offline</label>
+        <label><input type="checkbox"> Local greeting and thank-you learned</label>
+        <label><input type="checkbox"> Market cash and transit card planned</label>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed for travelers who want plans with room for discovery.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
